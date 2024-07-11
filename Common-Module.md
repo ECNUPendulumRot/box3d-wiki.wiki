@@ -1,0 +1,1 @@
+The common module contains settings, memory management, and vector math.
