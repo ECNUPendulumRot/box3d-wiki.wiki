@@ -1,1 +1,1 @@
-The common module contains settings, memory management, and vector math.
+The common module contains memory management, types, draw, world callback and vector math.
