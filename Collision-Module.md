@@ -12,10 +12,10 @@ The Shape self should not be moved, the shape should be attached to the body usi
 
 ## Sphere Shapes
 Sphere shapes have radius. Spheres are solid. You cannot make a hollow sphere using the sphere shape.
-'''
+```
 b3SphereShape sphere;
 sphere.set_as_sphere(1.f);
-'''
+```
 
 ## Box Shapes
 
