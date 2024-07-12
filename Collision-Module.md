@@ -33,12 +33,29 @@ plane.set_as_plane(10.f, 10.f);
 ```
 The above code creates a 10x10 plane. Its normal is in the z-axis direction. If you need to adjust its direction, you need to set a transform on its body.
 
+# Dynamic Tree
+The b3DynamicTree class is used by Box3D to organize large numbers of shapes efficiently. The class does not know about shapes. Instead it operates on axis-aligned bounding boxes(AABBs).
+
+The dynamic tree is a hierarchical AABB tree. Each internal node in the tree has two children. A leaf node is a single user AABB. The tree uses rotations to keep the tree balanced, even in the case of degenerate input.
+
+A region query uses the tree to find all leaf AABBs that overlap a query AABB. This is faster than a brute force approach because many shapes can be skipped.
+
+# Broad-phase
+
+Collision processing in a physics step can be divided into narrow-phase and broad-phase. In the narrow-phase we compute contact points between pairs of shapes. Imagine we have N shapes. Using brute force, we would need to perform the narrow-phase for N*N/2 pairs.
+
+The b3BroadPhase class reduces this load by using a dynamic tree for pair management. This greatly reduces the number of narrow-phase calls.
+
+Normally you do not interact with the broad-phase directly. Instead, Box3D creates and manages a broad-phase internally. Also, b3BoradPhase is designed with Box3D's simulation loop in mind, so it is likely not suited for other use cases.
+
 # Pairwise Functions
+The Collision module contains functions that take a pair of shapes and compute some results. These include:
+* Overlap
+* Contact manifolds
 
 ## Overlap
 
 ## Contact Manifolds
 
-# Dynamic Tree
 
-# Broad-phase
+
