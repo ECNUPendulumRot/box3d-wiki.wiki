@@ -4,6 +4,8 @@ In Box3D, simulation begins with creating the world. We first need to create a b
 
 The process of creating a b3World object is very simple. You can create a b3World object by only setting gravity.
 
-`b3Vec3r gravity(0.0f, 0.0f, -10.0f);`
+```
+b3Vec3r gravity(0.0f, 0.0f, -10.0f);
 
-`b3World world(gravity);`
+b3World world(gravity);
+```
