@@ -32,7 +32,7 @@ b3Body* ground = world.create_body(groundbody_def);
 For step 3, we create the shape of the ground. The most common and simplest ground shape is a plane, so we create a plane shape. To create a plane, we need to provide length and width in meters.
 ```
 b3PlaneShape plane_shape;
-plane_shape.set_as_plane(100, 100);
+plane_shape.set_as_plane(10, 10);
 ```
 Finally, in step 4, we create the shape fixture and and attach it to the ground body. Just as body definition is required before creating a body, adding a fixture also requires fixture definition first. In the fixture definition, we can set the body's shape, friction, restitution coefficient and other properties. Here we only set the shape and density. Static objects do not move, so their mass is set to 0.
 ```
@@ -71,3 +71,16 @@ After creating the dynamic body, we can start the simulation.
 Once we have the ground and dynamic objects, we can start to make time flow and simulate. In Box3D, time is divided into discrete time steps of equal length, and the position and velocity of the object are updated in the form of numerical integrators. Generally speaking, we divide one second into 60 time steps, that is, 1 time step corresponds to 1/60s.
 
 The simulation process in a time step is roughly like this. First, collision detection is performed to obtain all constraints in the current time step, and then the solution phase is entered. During the solution process, the solver will handle the constraint pairs that are violated and solve the constraints as much as possible. The solution is divided into velocity constraint solution and position constraint solution. Since Box3D uses an iterative solver, the number of iterations must be set separately. The solver will iterate the specified number of times to solve the constraints. After the solution is completed, the solver will update the velocity and position according to a certain integration method, so that the object can show the expected movement phenomenon.
+
+You can set the time scale and number of iterations corresponding to a step in a world like this:
+```
+float timeStep = 1.0f / 60.0f;
+int32 velocityIterations = 6;
+int32 positionIterations = 2;
+world.step(timeStep, velocityIterations, positionIterations);
+```
+When you run the program, you can see the simulation effect in the GUI.
+
+![image](https://github.com/user-attachments/assets/bda38458-2cb7-40b6-87b9-051c03721cc4)
+# Cleanup
+When a world leaves scope or is deleted by calling delete on a pointer, all the memory reserved for bodies and fixtures is freed. This is done to improve performance and make your life easier. However, you will need to nullify any body and fixture pointers you have because they will become invalid.
