@@ -30,4 +30,14 @@ For step 2, We need to create corresponding objects in this world through body d
 ```
 b3Body* ground = world.create_body(body_def);
 ```
-For step 3, we create the shape of the ground. The most common and simplest ground shape is a plane, so we create a plane shape and attach it to the ground body.
+For step 3, we create the shape of the ground. The most common and simplest ground shape is a plane, so we create a plane shape. To create a plane, we need to provide length and width in meters.
+```
+b3PlaneShape plane_shape;
+plane_shape.set_as_plane(100, 100);
+```
+Finally, in step 4, we create the shape fixture and and attach it to the ground body. Just as body definition is required before creating a body, adding a fixture also requires fixture definition first. In the fixture definition, we can set the body's shape, friction, restitution coefficient and other properties.
+```
+b3FixtureDef fixture_def;
+fixture_def.m_shape = &plane_shape;
+fixture_def.m_density = 0.0f;
+```
