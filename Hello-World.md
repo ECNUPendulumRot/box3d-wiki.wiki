@@ -79,6 +79,6 @@ int32 velocityIterations = 6;
 int32 positionIterations = 2;
 world.step(timeStep, velocityIterations, positionIterations);
 ```
-In addition, some scene registration work is required to register the scene to the sample collection. In this way, when you run the program, you can see the simulation effect in the graphical interface. All the demos we provide are created according to this process.
+In addition, some scene registration work is required to register the scene to the sample collection. In this way, when you run the program, you can see the simulation effect in the graphical interface. All the demos we provide in the Box3D Testbed are created according to this process.
 # Cleanup
 When a world leaves scope or is deleted by calling delete on a pointer, all the memory reserved for bodies and fixtures is freed. This is done to improve performance and make your life easier. However, you will need to nullify any body and fixture pointers you have because they will become invalid.
