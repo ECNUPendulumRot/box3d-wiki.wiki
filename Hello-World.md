@@ -1,4 +1,4 @@
-In this section, we will explain step by step how to create a simple simulation scene.
+In this section, we will briefly explain how to create a simple simulation scene. It should be noted that this section only covers the main steps of creating a scene, and the complete creation method requires some additional steps.
 # Creating a World
 In Box3D, simulation begins with creating the world. We first need to create a b3World object as the stage for the simulation. b3World provides functions such as memory management, object creation, and simulation.
 
