@@ -1,3 +1,6 @@
-The Dynamics module is the module we need to deal with frequently because all the dynamics parts of the engine are included in it. It contains：
-bodies, fixtures, contacts and world.
-# World
+The Dynamics module is the module we need to deal with frequently because all the dynamics parts of the engine are included in it. It contains bodies, fixtures, contacts and world.
+# Bodies
+Bodies are the main actors in our simulation "show", representing movement through speed and position. Bodies can also be acted upon by forces, torques, and impulses. Depending on whether they are affected by forces, we divide bodies into three categories: static, kinematic, and dynamic. Here are the definitions of these bodies.
+## b3_static_body
+## b3_kinematic_body
+## b3_dynamic_body
