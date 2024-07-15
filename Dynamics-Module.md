@@ -7,7 +7,7 @@ Bodies are the main actors in our simulation "show", representing movement throu
 ### b3_dynamic_body
 ## Body Definition
 ## Position and Angle
-## Body Factory
+## Create Bodies
 ## State Information
 # Fixtures
 # Contacts
