@@ -1,4 +1,4 @@
-The Dynamics module is the module we need to deal with frequently because all the dynamics parts of the engine are included in it. It contains bodies, fixtures, contacts and world.
+The Dynamics module is the module we need to deal with frequently because all the dynamics parts of the engine are included in it. It contains bodies, fixtures and world.
 # Bodies
 Bodies are the main actors in our simulation "show", representing movement through speed and position. Bodies can also be acted upon by forces, torques, and impulses. We will introduce some important concepts around the creation and use of body.
 
@@ -107,7 +107,6 @@ def.m_restitution = 0.5;
 b3Fixture* fixture = body->create_fixture(def);
 ```
 
-# Contacts
 
 # World
 b3World manages the creation and destruction of bodies, and provides access to all objects in the world. It also manages all aspects of the simulation.
