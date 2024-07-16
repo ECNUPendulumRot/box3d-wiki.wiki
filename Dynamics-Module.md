@@ -34,6 +34,10 @@ b3Body* cube = m_world->create_body(body_def);
 ```
 ## Using a Body
 After a body is created, the use of the body has just begun. We can view and set many properties in the body. We will list some of the more commonly used properties, including mass, position and velocity, force and torque, state information, etc.
+### Mass Data
+There are four properties related to mass, namely mass (scalar), inverse of mass (scalar), center of mass position (3D vector) and rotational inertia (3D matrix). The mass of a dynamic body is not zero, so the inverse of the mass exists, while the inverse of the mass of a static body is 0 because it is considered to have infinite mass. The center of mass position is a local coordinate with respect to the body's own coordinate system and is used for collision calculations, while the rotational inertia is used in rotation-related calculations.
+
+Generally speaking, mass-related parameters are automatically calculated when the fixture is attached to the body, but we still provide an interface for manually setting the mass to meet the needs of dynamically adjusting the mass. After changing the mass, if you need to reset it to the initial, you can call the `reset_mass_data()` method.
 # Fixtures
 # Contacts
 # World
