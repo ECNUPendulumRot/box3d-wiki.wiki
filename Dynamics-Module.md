@@ -129,3 +129,9 @@ for (* body = myWorld->get_body_list(); body; body = body->next())
 ```
 ## Simulation
 Simulation is the most important function provided by b3World. You can set information such as the time step and number of iterations of the simulation in b3World.
+```
+float timeStep = 1.0f / 60.0f;
+int32 velocityIterations = 6;
+int32 positionIterations = 2;
+world.step(timeStep, velocityIterations, positionIterations);
+```
