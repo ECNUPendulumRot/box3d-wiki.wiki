@@ -1,1 +1,1 @@
-Box3d是参照Erin Catto的Box2d，从二维扩展到三维的3D刚体模拟库，所以很多类的名称都与Box2d一致，例如Body、Fixture、Shape等。程序员可以使用它做一些有趣的事情，让物体的运动更加逼真，更符合现实物理。
+Box3d is a 3D rigid body simulation library extended from 2D to 3D with reference to Erin Catto's Box2d, so the names of many classes are consistent with Box2d, such as Body, Fixture, Shape and so on.Programmers can use it to do some interesting things to make the movement of objects more realistic and more in line with real physics.
