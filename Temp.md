@@ -1,7 +1,7 @@
 # Fixtures
 The function of b3Fixture is to attach a shape to a Body. A Body does not know its own shape. It contains one or more Fixtures, and each Fixture corresponds to a Shape. So multiple Shapes can be assembled into a Body.
 
-Fixtures 主要包括
+Fixtures mainly include
 * a single shape
 * Broad-phase proxies
 * density, friction and restitution
