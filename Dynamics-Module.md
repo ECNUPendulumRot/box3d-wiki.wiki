@@ -33,12 +33,29 @@ b3World* m_world;
 b3Body* cube = m_world->create_body(body_def);
 ```
 ## Using a Body
-After a body is created, the use of the body has just begun. We can view and set many properties in the body. We will list some of the more commonly used properties, including mass, position and velocity, force and torque, state information, etc.
+After a body is created, the use of the body has just begun. We can view and set many properties in the body. We will list some of the more commonly used properties, including mass, position and velocity, force and torque etc.
 ### Mass Data
 There are four properties related to mass, namely mass (scalar), inverse of mass (scalar), center of mass position (3D vector) and rotational inertia (3D matrix). The mass of a dynamic body is not zero, so the inverse of the mass exists, while the inverse of the mass of a static body is 0 because it is considered to have infinite mass. The center of mass position is a local coordinate with respect to the body's own coordinate system and is used for collision calculations, while the rotational inertia is used in rotation-related calculations.
 
 After changing the mass, if you need to reset it to the initial, you can call the `reset_mass_data()` method.
-
+### Position and Velocity
+The position and velocity of a body can be viewed and set through the following interfaces:
+```
+b3Quatr b3Body::get_quaternion() const;
+b3Vec3r b3Body::get_position() const;
+void b3Body::set_quaternion(const b3Quatr& q);
+void b3Body::set_position(const b3Vec3r& p);
+```
+### Forces and Torques
+```
+The forces and torques of a body can be viewed and set through the following interfaces:
+b3Vec3r b3Body::get_force() const;
+b3Vec3r b3Body::get_gravity() const;
+b3Vec3r b3Body::get_torque() const;
+void b3Body::apply_force(b3Vec3r& force);
+void b3Body::apply_gravity(b3Vec3r& gravity);
+void b3Body::apply_torque(b3Vec3r& torque);
+```
 # Fixtures
 The function of b3Fixture is to attach a shape to a Body. A Body does not know its own shape. It contains one or more Fixtures, and each Fixture corresponds to a Shape. So multiple Shapes can be assembled into a Body.
 
