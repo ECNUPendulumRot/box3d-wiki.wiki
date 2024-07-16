@@ -21,3 +21,69 @@ This wiki is updated with the release of new versions. The latest version of Box
 
 Please file bugs and feature requests here: [Box3D Issues](https://github.com/ECNUPendulumRot/box3d/issues)
 
+If you provide enough details, we can help you resolve the related issues. A testbed example that reproduces the issue is a good option. You can read about the testbed platform later in this wiki.
+
+# Core Concepts
+
+Box3D uses some basic concepts and objects. We briefly define these objects here, with more details provided later in this wiki.
+
+## shape
+
+Shapes are three-dimensional geometric objects, such as spheres or cubes.
+
+## rigid body
+
+A rigid body is an idealized solid object in which deformation is negligible, meaning that the distances between any two points within the body remain constant regardless of external forces or moments applied to it. In the context of physics simulations like Box3D, rigid bodies are used to model and simulate the behavior of solid objects that do not bend, stretch, or compress.
+
+## fixture
+
+A fixture is a component that attaches a shape to a rigid body for collision detection. Fixtures contain a shape, density, friction, and restitution properties, and they are used to define the physical properties and behavior of a rigid body in the simulation. Fixtures are responsible for providing collision geometry, which helps the physics engine determine when and how objects collide and interact with each other.
+
+## constraint
+
+A constraint is a rule or condition that restricts the movement of objects to enforce certain behaviors or relationships between them. Constraints are used to simulate interactions such as joints, hinges, springs, or other mechanical connections that limit the degrees of freedom of the involved objects. By applying constraints, the physics engine can ensure that the objects move in a realistic manner according to the defined relationships.
+
+## contact constraint
+
+A contact constraint is a type of constraint used in physics simulations to prevent interpenetration between objects and to simulate realistic collisions and contacts. When two objects come into contact, a contact constraint is applied to ensure that they do not pass through each other and to calculate the appropriate reaction forces and impulses.
+
+## world
+
+A world (or sometimes referred to as a physics world or simulation world) is the environment or container that holds and manages all the physics entities and interactions. It serves as the central hub for the simulation, orchestrating the dynamics and updates of various objects and their interactions.
+
+## solver
+
+A solver in the context of a physics engine or simulation is a component responsible for calculating the forces, accelerations, velocities, and positions of objects over time to simulate realistic physical behavior.
+
+## continuous collision
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
