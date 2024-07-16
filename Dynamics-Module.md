@@ -47,8 +47,8 @@ void b3Body::set_quaternion(const b3Quatr& q);
 void b3Body::set_position(const b3Vec3r& p);
 ```
 ### Forces and Torques
-```
 The forces and torques of a body can be viewed and set through the following interfaces:
+```
 b3Vec3r b3Body::get_force() const;
 b3Vec3r b3Body::get_gravity() const;
 b3Vec3r b3Body::get_torque() const;
@@ -108,4 +108,23 @@ b3Fixture* fixture = body->create_fixture(def);
 ```
 
 # Contacts
+
 # World
+b3World manages the creation and destruction of bodies, and provides access to all objects in the world. It also manages all aspects of the simulation.
+## Creating and Destroying a World 
+Creating and destroying a world is very simple. You only need to provide a single parameter, gravity, to create a world. You can create and destroy a world using new and delete.
+```
+b3World* m_world = new b3World(gravity);
+delete m_world;
+```
+## Using a World
+We can create and destroy bodies in the world, the specific methods have been mentioned in the body chapter. In addition, b3World can quickly destroy all bodies in the world by calling the `void b3World::clear()` method.
+## Exploring the World
+When we refer to bodies or contacts, we are referring to bodies in a certain world. In a world, each created body will be stored in a corresponding list, and we can access them one by one through the world.
+```
+for (* body = myWorld->get_body_list(); body; body = body->next())
+{
+    body->is_awake() == true;
+}
+```
+## Simulation
