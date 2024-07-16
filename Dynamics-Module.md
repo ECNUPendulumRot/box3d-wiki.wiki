@@ -18,9 +18,22 @@ Static bodies always maintain their original motion state in the simulation and 
 ### b3_dynamic_body
 Dynamic bodies are the most common type of bodies in the scene and can collide with all types of bodies. Dynamic bodies have finite mass and will change their motion state due to forces and collisions. Users can also set their initial velocities.
 ## Position and Angle
-When we define an object, we can set its initial position and angle. Position refers to the position of the object in the world coordinate system. You can imagine that the object itself maintains a local coordinate system, and the position of its origin is set by this method. The angle is similar, indicating the angle transformation of the object's local coordinate system relative to the world coordinate system. In Box3D, the angle of an object is represented by a quaternion.
+When we define a body, we can set its initial position and angle. Position refers to the position of the body in the world coordinate system. You can imagine that the body itself maintains a local coordinate system, and the position of its origin is set by this method. The angle is similar, indicating the angle transformation of the body's local coordinate system relative to the world coordinate system. In Box3D, the angle of a body is represented by a quaternion. However, when setting the initial angle, for the convenience of users, it is allowed to pass in Euler angles for setting. The `set_init_pose` method will convert it into a quaternion for storage internally.
+```
+b3BodyDef body_def;
+b3Vec3r p(0, 0, 3);
+b3Vec3r q(0, 0, 0);
+body_def.set_init_pose(p, q);
+```
+When we attach a fixture to a body, The relative position of the fixture will be affected by the set initial pose, so the body can also be regarded as a frame of reference.
 ## Create Bodies
-## State Information
+After we have created the body definition, we can start creating the body. The creation of the object needs to call the `create_body` method in b3World, so we need to create a world instance first. The introduction of b3World will be mentioned later. For now, we only need to know that body creation depends on b3World. After each world instance is created, it will be assigned a unique memory allocator. The creation and destruction of body instances are actually performed by calling methods in the memory allocator. The advantage of this is that there will be no memory fragmentation and the allocation efficiency is high.
+```
+b3World* m_world;
+b3Body* cube = m_world->create_body(body_def);
+```
+## Using a Body
+After a body is created, the use of the body has just begun. We can view and set many properties in the body. We will list some of the more commonly used properties, including mass, position and velocity, force and torque, state information, etc.
 # Fixtures
 # Contacts
 # World
