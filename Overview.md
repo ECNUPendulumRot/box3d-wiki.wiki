@@ -77,7 +77,7 @@ Box3D uses radians to represent angles. Rotations are stored in radians, which m
 
 # Factories and Definitions
 
-Efficient memory management plays a central role in the design of the Box3D API. Therefore, when you create a 'b3_Body', you need to call the factory function on 'b3_World'. You should not attempt to allocate these types in any other way.
+Efficient memory management plays a central role in the design of the Box3D API. Therefore, when you create a `b3_Body`, you need to call the factory function on `b3_World`. You should not attempt to allocate these types in any other way.
 
 There are creation functions:
 
