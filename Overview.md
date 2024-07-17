@@ -88,4 +88,5 @@ When you create a body, you need to provide a definition. These definitions cont
 Since fixtures (shapes) must be associated with a body, fixtures are created and destroyed using factory methods on `b3Body`:
 
 `b3Fixture* create_fixture(const b3FixtureDef& def);`
+
 `void destroy_fixtures();`
